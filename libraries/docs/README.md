@@ -3,6 +3,92 @@
 This file contains the SDK release notes for SDK versions 2.X.X
 
 ---
+## Version 2.6.2
+
+Release date: 29 November 2026
+
+### Highlights
+
+This version includes Glasses Firmware 124 with performance and stability improvements, SDK bug fixes and improvements, a more reliable connection and display stream, and hosted fonts. Built with Kotlin Version 2.2.20, Android minimum SDK 25 and target SDK 36, iOS minimum version 15.6.
+
+### Bugs Fixes & Updates
+
+#### SDK
+
+The version, in addition to bug fixes, include the following main updates:
+
+1. Glasses firmware 124: performance and stability improvements
+2. Faster and more reliable connection and display stream recovery
+3. Glasses freeze detection: the app is told when the glasses stop responding while still connected
+4. Glasses update (OTA) popup: new design, exact progress, user-facing error texts, picture and accent color set by the app
+5. Hosted fonts (FontUrl, EvsFontSpecBuilder)
+6. Popups can be shown on AR screens (moved from Screen to Viewport)
+7. iOS: EvsGlassesInfo SwiftUI glasses connection control
+
+#### Main fixed bugs
+
+| Fixed Bugs          
+| ------------ 
+| Glasses update: one write per connection interval during an update, on iOS and Android
+| Glasses update: glasses turned off mid-update - Try again waits for them instead of skipping the update
+| A font or image upload that timed out is retried on the next connection
+| Text off the display is skipped, and text over 128 bytes is cut instead of breaking the display stream
+| Map polygons are limited to 63 points; 64 broke the display stream
+| iOS: a display frame that needs a second compression pass no longer overwrites the first
+| Android: native buffer leaks in compression and in the HUD preview
+| Element scale no longer divides by zero at 90 and 270 degrees
+| A popup with no time limit closed on its first update
+| A screen requested during a glasses update is queued, not dropped
+| Low-battery warning before the glasses turn off
+| Calibration waits for the full figure-8 motion and keeps the motion sensors on
+| Changing the configured glasses ends the old session, so the first connection after forgetting glasses no longer drops
+| Formatting log timestamps no longer costs significant CPU
+
+### API Compatibility
+
+The following API changes have been made
+
+#### Breaking changes
+| API          | Change |
+| ------------ | ----------------- |
+|CanvasBuffer| drawText (both overloads) now takes width and height. Custom controls that call drawText must pass them
+|IEvsCommunicationEvents| New method onConfiguredDeviceChanged(address, name). Android has an empty default. On iOS every class that implements IEvsCommunicationEvents must add it, even as an empty function
+|ArScreen| New protected open method onQuaternion. A subclass that already has a method with the same signature must mark it override
+|EvsGlassesInfo (Android)| New constructor parameters. Recompile code that creates it
+
+#### Main API Updates
+| API          | Change |
+| ------------ | ----------------- |
+|AppErrorCode| Added GlassesNotResponding: the glasses stopped sending status messages while still connected
+|AppErrorCode| Added StoreInstallRequired: the app copy could not be verified as installed from Google Play or the App Store
+|IEvsCommunicationEvents| Added onConfiguredDeviceChanged, called when the configured glasses are set or cleared
+|IEvsOtaService| registerOtaEvents receives update progress and results
+|OtaErrorCode| Added userMessage, a text that can be shown to the user
+|Viewport| showPopup moved from Screen to Viewport, so popups work on AR screens too
+|DisplayPlacement| New. The display center height used to place AR windows
+|FontUrl| New. A hosted font, downloaded on demand and cached on the phone
+|EvsFontSpecBuilder| New. Builds the font specification used with FontUrl
+|EvsGlassesInfo (iOS)| New SwiftUI glasses connection control
+
+### Open Source List
+
+#### Common
+
+- Kotlin: https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- kotlinx-datetime, kotlinx-serialization: https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- zlib: https://github.com/madler/zlib/
+
+#### IOS 
+- Swift: https://github.com/apple/swift/blob/main/LICENSE.txt (Apache)
+- JSONWebToken: https://github.com/kreactive/JSONWebToken/tree/master (MIT)
+
+#### Android
+- androidx (including WorkManager): https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- android material: https://github.com/material-components/material-components-android/blob/master/LICENSE  (Apache)
+- jjwt: https://github.com/jwtk/jjwt (Apache)
+- Google Play Integrity: https://developer.android.com/google/play/integrity
+
+---
 ## Version 2.6.1
 
 Release date: 27 October 2025
