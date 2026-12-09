@@ -3,6 +3,44 @@
 This file contains the SDK release notes for SDK versions 2.X.X
 
 ---
+## Version 2.6.3
+
+Release date: 9 December 2026
+
+### Highlights
+
+This version includes Glasses Firmware 125 with performance and stability improvements, and SDK bug fixes and improvements.
+
+### Bugs Fixes & Updates
+
+1. Glasses firmware 125: performance and stability improvements
+2. SDK bug fixes and improvements
+
+### API Compatibility
+
+| API          | Change |
+| ------------ | ----------------- |
+|UIResource| retryUpload accepts a Screen or an AR screen. Existing calls compile without change
+
+### Open Source List
+
+#### Common
+
+- Kotlin: https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- kotlinx-datetime, kotlinx-serialization: https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- zlib: https://github.com/madler/zlib/
+
+#### IOS 
+- Swift: https://github.com/apple/swift/blob/main/LICENSE.txt (Apache)
+- JSONWebToken: https://github.com/kreactive/JSONWebToken/tree/master (MIT)
+
+#### Android
+- androidx (including WorkManager): https://www.apache.org/licenses/LICENSE-2.0.txt (Apache)
+- android material: https://github.com/material-components/material-components-android/blob/master/LICENSE  (Apache)
+- jjwt: https://github.com/jwtk/jjwt (Apache)
+- Google Play Integrity: https://developer.android.com/google/play/integrity
+
+---
 ## Version 2.6.2
 
 Release date: 29 November 2026
